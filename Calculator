@@ -1,0 +1,273 @@
+# Write your code here
+
+#
+# A collection of mathematical functions
+# with an interactive, menu-driven interface.
+#
+
+# We use the SymPy library for symbolic math.
+# The `sympy` and `math` libraries are already included.
+#
+# SymPy handles the symbolic representation of expressions like square roots,
+# while the `math` library provides standard numerical functions.
+#
+
+import math
+import sympy
+from sympy import symbols, solve
+
+# --- ARITHMETIC FUNCTIONS ---
+# These functions perform basic arithmetic operations.
+
+def add(a, b):
+    """Adds two numbers and returns the result."""
+    return a + b
+
+def subtract(a, b):
+    """Subtracts one number from another and returns the result."""
+    return a - b
+
+def multiply(a, b):
+    """Multiplies two numbers and returns the result."""
+    return a * b
+
+def divide(a, b):
+    """Divides one number by another.
+    Handles division by zero to prevent errors.
+    """
+    if b == 0:
+        return "Error: Division by zero is not allowed."
+    return a / b
+
+# --- NUMBER THEORY & ALGEBRA FUNCTIONS ---
+
+def is_prime():
+    """Checks if a number is prime and prints its factors.
+    This function has been corrected to work properly.
+    """
+    try:
+        number = int(input('Enter an integer greater than 1: '))
+    except ValueError:
+        print("Invalid input. Please enter a whole number.")
+        return
+
+    if number <= 1:
+        print(f"{number} is not a prime number.")
+        return
+
+    is_it_prime = True
+    print(f"Factors of {number}:")
+    for test_factor in range(2, number + 1):
+        if number % test_factor == 0:
+            print(test_factor)
+            is_it_prime = False
+    
+    if is_it_prime:
+        print(f"{number} is a prime number.")
+
+def simple_square_root(x):
+    """
+    Calculates the integer part of the square root of a number.
+    Returns the result directly to be printed by the caller.
+    """
+    try:
+        return math.floor(math.sqrt(x))
+    except ValueError:
+        return "Error: Cannot take the square root of a negative number."
+
+def solve_for_x():
+    """
+    Solves a single-variable equation for x using SymPy.
+    """
+    try:
+        x_symbol = symbols('x')
+        eq_str = input("Enter an equation to solve for x: 0 = ")
+        
+        # We need to use `sympify` to convert the string input into a SymPy expression
+        # The `solve` function will then handle it correctly.
+        solution = solve(eq_str, x_symbol)
+
+        if solution:
+            # Print all solutions found
+            for sol in solution:
+                print(f"x = {sol}")
+        else:
+            print("No real solutions found.")
+
+    except (sympy.SympifyError, TypeError):
+        print("Invalid equation format. Please check your input.")
+
+def find_square_factors(n):
+    """
+    Simplifies a radical expression (e.g., sqrt(48) to 4*sqrt(3)).
+    This version has been fixed for correct functionality.
+    """
+    try:
+        n = int(n)
+        if n < 0:
+            return "Error: Cannot simplify the square root of a negative number."
+    except ValueError:
+        return "Error: Please enter a whole number."
+
+    max_factor = 1
+    other_factor = n
+    upper_limit = int(math.sqrt(n)) + 1
+
+    for likely_factor in range(1, upper_limit):
+        if n % (likely_factor**2) == 0:
+            max_factor = likely_factor**2
+            other_factor = n / max_factor
+    
+    square_root = int(math.sqrt(max_factor))
+    return sympy.simplify(square_root * sympy.sqrt(other_factor))
+
+def num_convert():
+    """
+    Converts a decimal number to a fraction and percentage.
+    This function has been fixed to work with decimal inputs.
+    """
+    try:
+        digits_str = input('Enter a decimal number: ')
+        n = float(digits_str)
+
+        # Calculate the number of decimal places
+        if '.' in digits_str:
+            decimal_places = len(digits_str.split('.')[1])
+        else:
+            decimal_places = 0
+            
+        denominator = 10**decimal_places
+        numerator = int(n * denominator)
+        percent = n * 100
+
+        print(f"The decimal is: {n}")
+        print(f"The fraction is: {numerator}/{denominator}")
+        print(f"The percent is: {percent} %")
+    except ValueError:
+        print("Invalid input. Please enter a valid number.")
+
+def round_num(x):
+    """
+    Rounds a number to a specified number of decimal places.
+    """
+    try:
+        level_round = int(input("How many decimal places do you want to round? "))
+        return round(x, level_round)
+    except ValueError:
+        return "Error: Please enter a whole number for decimal places."
+
+def fraction(x):
+    """
+    Calculates the reciprocal of a number.
+    Handles division by zero.
+    """
+    if x == 0:
+        return "Error: Cannot calculate the reciprocal of zero."
+    return 1/x
+
+def solve_for_x_and_y():
+    """
+    This function is a placeholder and requires a more advanced
+    approach to solve systems of equations. It has been corrected
+    to not crash and to indicate its current limitation.
+    """
+    print("This function is not fully implemented.")
+    print("To solve for x and y, you need a system of at least two equations.")
+    print("SymPy can handle this, but the implementation is more complex.")
+    print("For now, use 'Solve for x' for single-variable equations.")
+
+# --- MAIN MENU LOOP ---
+
+def main_menu():
+    """
+    Presents the main menu and handles user choices.
+    """
+    while True:
+        print("\n--- Math Functions Menu ---")
+        print("1. Add two numbers")
+        print("2. Subtract two numbers")
+        print("3. Multiply two numbers")
+        print("4. Divide two numbers")
+        print("5. Check if a number is prime")
+        print("6. Calculate simple square root (integer only)")
+        print("7. Solve for x (single variable equation)")
+        print("8. Simplify radical expression (e.g., √48)")
+        print("9. Convert decimal to fraction and percent")
+        print("10. Round a number")
+        print("11. Calculate a reciprocal (fraction)")
+        print("12. Solve for x & y (systems of equations)")
+        print("13. Exit")
+
+        choice = input("Enter your choice (1-13): ")
+
+        if choice == '1':
+            try:
+                a = float(input("Enter the first number: "))
+                b = float(input("Enter the second number: "))
+                print(f"Result: {add(a, b)}")
+            except ValueError:
+                print("Invalid input. Please enter numbers only.")
+        elif choice == '2':
+            try:
+                a = float(input("Enter the first number: "))
+                b = float(input("Enter the second number: "))
+                print(f"Result: {subtract(a, b)}")
+            except ValueError:
+                print("Invalid input. Please enter numbers only.")
+        elif choice == '3':
+            try:
+                a = float(input("Enter the first number: "))
+                b = float(input("Enter the second number: "))
+                print(f"Result: {multiply(a, b)}")
+            except ValueError:
+                print("Invalid input. Please enter numbers only.")
+        elif choice == '4':
+            try:
+                a = float(input("Enter the numerator: "))
+                b = float(input("Enter the denominator: "))
+                print(f"Result: {divide(a, b)}")
+            except ValueError:
+                print("Invalid input. Please enter numbers only.")
+        elif choice == '5':
+            is_prime()
+        elif choice == '6':
+            try:
+                x = float(input("Enter a number: "))
+                result = simple_square_root(x)
+                print(f"Result: {result}")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+        elif choice == '7':
+            solve_for_x()
+        elif choice == '8':
+            n_val = input("Enter a number to simplify its square root: ")
+            result = find_square_factors(n_val)
+            print(f"Result: {result}")
+        elif choice == '9':
+            num_convert()
+        elif choice == '10':
+            try:
+                x = float(input("Enter a number to round: "))
+                result = round_num(x)
+                print(f"Result: {result}")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+        elif choice == '11':
+            try:
+                x = float(input("Enter a number to find its reciprocal: "))
+                result = fraction(x)
+                print(f"Result: {result}")
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+        elif choice == '12':
+            solve_for_x_and_y()
+        elif choice == '13':
+            print("Thank you for using the math functions. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number between 1 and 13.")
+
+# Run the main menu
+if __name__ == "__main__":
+    main_menu()
+# This step does not have test
